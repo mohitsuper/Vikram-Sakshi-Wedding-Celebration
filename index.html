@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vikram &amp; Sakshi | Wedding Celebration</title>
+  <meta
+    name="description"
+    content="You're invited to celebrate the wedding of Vikram Bhutoria and Sakshi Dudheriya in Udaipur."
+  />
+  <meta property="og:title" content="Vikram &amp; Sakshi | Wedding Celebration" />
+  <meta
+    property="og:description"
+    content="An invitation to celebrate with Vikram and Sakshi at Udaipur Marriott Hotel."
+  />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts matching shreynandini.life pairing (airy thin calligraphic script + tracked Cinzel) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Pinyon+Script&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wedding-site" id="top">
+    <!-- Optional MP3 music drop-in: place assets/music.mp3 to override built-in soft chime -->
+    <audio id="bg-audio" preload="auto" loop></audio>
+
+    <!-- Fixed Scalloped Antique-Gold Parchment Background -->
+    <div class="details-background" aria-hidden="true">
+      <img src="assets/background-v2.jpg" alt="" />
+    </div>
+
+    <!-- =========================================================
+         1. ZERO-CONTROLS OPENING VIDEO SCREEN (shreynandini.life UX)
+            - Drop assets/opening-video.webm or assets/opening-video.mp4
+            - Zero play icon / zero controls overlay (opacity: 0)
+            - 1st click plays video + fades in music
+            - 2nd click (or ended / no video) smoothly enters the invite
+         ========================================================= -->
+    <div class="envelope-screen" id="envelope-screen" role="button" tabindex="0" aria-label="Tap to play wedding invitation opening film">
+      <!-- Real Video Layer (auto-activated when opening-video.webm/mp4 exists) -->
+      <video
+        id="opening-video"
+        class="opening-video"
+        playsinline
+        muted
+        preload="none"
+        disablepictureinpicture
+        controlslist="nodownload nofullscreen noremoteplayback"
+        aria-label="Wedding invitation opening film"
+        hidden
+      ></video>
+
+      <!-- Seamless Cinematic Fallback (shown only when no custom video file is placed yet) -->
+      <div class="cinematic-intro" id="cinematic-intro" aria-hidden="true">
+        <img src="assets/hero-mural.jpg" alt="" class="cinematic-intro-bg" />
+        <div class="cinematic-doors" id="cinematic-doors">
+          <div class="door-panel door-left">
+            <span class="door-arch"></span>
+          </div>
+          <div class="door-panel door-right">
+            <span class="door-arch"></span>
+          </div>
+          <div class="door-crest">
+            <span class="door-shloka">॥ श्री गणेशाय नमः ॥</span>
+            <span class="door-monogram">V <em>&amp;</em> S</span>
+            <span class="door-names">VIKRAM &amp; SAKSHI</span>
+            <span class="door-city">Udaipur</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Breathing Prompt (matches shreynandini.life, fades out immediately on click) -->
+      <span class="envelope-prompt" id="envelope-prompt">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+          <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
+        </svg>
+        TAP TO PLAY
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+          <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
+        </svg>
+      </span>
+    </div>
+
+    <!-- Floating Sound Toggle (direct child of <main> so position:fixed never breaks) -->
+    <button
+      type="button"
+      class="sound-toggle"
+      id="sound-toggle"
+      aria-label="Mute music"
+      title="Mute music"
+      hidden
+    >
+      <svg id="icon-sound-on" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+        <path d="M16 9a5 5 0 0 1 0 6"/>
+        <path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>
+      </svg>
+      <svg id="icon-sound-off" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+        <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+        <line x1="22" x2="16" y1="9" y2="15"/>
+        <line x1="16" x2="22" y1="9" y2="15"/>
+      </svg>
+    </button>
+
+    <!-- Drifting Floral Petals (direct child of <main> so position:fixed never breaks) -->
+    <div class="petal-shower" id="petal-shower" aria-hidden="true" hidden>
+      <span class="petal petal-1"></span>
+      <span class="petal petal-2"></span>
+      <span class="petal petal-3"></span>
+      <span class="petal petal-4"></span>
+      <span class="petal petal-5"></span>
+      <span class="petal petal-6"></span>
+      <span class="petal petal-7"></span>
+      <span class="petal petal-8"></span>
+      <span class="petal petal-9"></span>
+    </div>
+
+    <!-- =========================================================
+         MAIN INVITATION FLOW (NO transform animation — opacity only!)
+         ========================================================= -->
+    <div class="invitation-flow" id="invitation-flow" hidden>
+      <div class="details-flow">
+
+        <!-- 2. HERO / HOME — AIRY MUGHAL MINIATURE COVER -->
+        <section class="floral-section" id="home" aria-label="Vikram and Sakshi wedding invitation">
+          <div class="hero-mural-wrap">
+            <img
+              src="assets/hero-mural.jpg"
+              alt="Rajasthani Mughal miniature wedding cover with peacock, pomegranates, dancer and shehnai maiden"
+              class="floral-artwork"
+            />
+            <div class="hero-mural-copy">
+              <!-- Ornate Botanical Monogram Crest -->
+              <div class="monogram-crest" aria-hidden="true">
+                <svg class="crest-wreath" viewBox="0 0 160 180" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <path d="M80 14 C62 18 46 34 38 56 C30 78 32 108 42 132 C50 150 64 162 80 166 C96 162 110 150 118 132 C128 108 130 78 122 56 C114 34 98 18 80 14Z" stroke-opacity="0.75"/>
+                  <path d="M80 22 C66 26 52 40 46 60 C40 80 41 106 50 128 C57 144 68 154 80 158 C92 154 103 144 110 128 C119 106 120 80 114 60 C108 40 94 26 80 22Z" stroke-opacity="0.45"/>
+                  <!-- Baroque crest curls -->
+                  <path d="M80 6 C72 14 62 12 60 18 C52 16 44 26 42 36 C30 42 26 56 30 68 C22 82 22 102 30 116 C26 128 32 142 44 148 C48 158 58 164 68 162 C72 168 76 174 80 174 C84 174 88 168 92 162 C102 164 112 158 116 148 C128 142 134 128 130 116 C138 102 138 82 130 68 C134 56 130 42 118 36 C116 26 108 16 100 18 C98 12 88 14 80 6Z"/>
+                </svg>
+                <div class="monogram-letters">
+                  <span class="m-top">V</span>
+                  <span class="m-amp">&amp;</span>
+                  <span class="m-bottom">S</span>
+                </div>
+              </div>
+
+              <h1 class="hero-tracked-names">
+                <span class="name-line">VIKRAM</span>
+                <span class="name-and">and</span>
+                <span class="name-line">SAKSHI</span>
+              </h1>
+            </div>
+          </div>
+
+          <div class="swipe-cue" id="swipe-cue" aria-hidden="true">
+            <span>Swipe to continue</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 3. BORDERLESS INVITATION COPY + 4. SCRATCH TO REVEAL DATE -->
+        <div class="invitation-details-frame">
+          <img
+            src="assets/inner-sprigs.jpg"
+            alt=""
+            class="sprigs-bg"
+            aria-hidden="true"
+          />
+
+          <section class="story-section" aria-label="Wedding celebration family details">
+            <!-- Minimal Antique-Gold Ganesh Symbol -->
+            <svg class="ganesh-symbol" viewBox="0 0 64 72" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M32 6 C29 10 26 14 32 18 C38 14 35 10 32 6Z"/>
+              <path d="M22 22 C26 18 38 18 42 22"/>
+              <path d="M18 30 C13 30 11 38 16 42 C19 44 22 41 23 38"/>
+              <path d="M46 30 C51 30 53 38 48 42 C45 44 42 41 41 38"/>
+              <path d="M24 28 C24 38 30 42 32 48 C34 55 28 60 22 57"/>
+              <path d="M40 28 C40 34 38 38 34 41"/>
+              <path d="M20 62 C26 66 38 66 44 62"/>
+              <circle cx="29" cy="30" r="1.2" fill="currentColor" stroke="none"/>
+              <circle cx="35" cy="30" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+
+            <p class="story-script">You are cordially invited</p>
+            <p class="story-kicker">TO THE WEDDING CELEBRATION OF</p>
+
+            <p class="story-blessings">
+              WITH THE BLESSINGS OF<br />
+              LT. SMT. TARA DEVI BHUTORIA &amp; LT. SHRI JHUMARMAL BHUTORIA
+            </p>
+
+            <h2 class="story-name">Vikram</h2>
+            <p class="story-parentage">
+              GS/O SMT. MANJU &amp; SHRI NIRMAL KUMAR BHUTORIA<br />
+              S/O SMT. SUCHITRA &amp; SHRI SUDARSHAN BHUTORIA
+            </p>
+
+            <span class="story-amp" aria-hidden="true">&amp;</span>
+
+            <h2 class="story-name">Sakshi</h2>
+            <p class="story-parentage">
+              GD/O LT. SMT. PARAS KANWAR &amp; SHRI BHANWAR LAL JI DUDHERIYA<br />
+              D/O SMT. MUKTA &amp; SHRI SAGAR DUDHERIYA
+            </p>
+
+            <p class="story-nanihal">
+              NANIHAL SIDE: LT. SHRI BIMAL KUMAR NAHATA &amp; SMT. SUSHILA NAHATA
+            </p>
+          </section>
+
+          <!-- 4. SCRATCH TO REVEAL DATE + COUNTDOWN -->
+          <section class="dates-section" id="dates" aria-label="Wedding dates">
+            <div class="reveal-area">
+              <div class="scratch-card" id="scratch-card">
+                <div class="date-content" aria-live="polite">
+                  <span class="date-month" id="date-month-label">SAVE THE DATES</span>
+                  <div class="date-numbers">
+                    <span id="date-day-one">9<sup>th</sup></span>
+                    <span class="date-amp">&amp;</span>
+                    <span id="date-day-two">10<sup>th</sup></span>
+                    <span class="date-year" id="date-year-label"></span>
+                  </div>
+                </div>
+                <canvas
+                  id="scratch-canvas"
+                  class="scratch-canvas"
+                  aria-label="Scratch the gold surface to reveal the wedding dates"
+                ></canvas>
+              </div>
+
+              <div class="countdown" id="countdown" aria-label="Countdown to the wedding" hidden>
+                <p class="countdown-title">Until we celebrate</p>
+                <div class="countdown-units" id="countdown-units">
+                  <div class="countdown-unit"><span id="cd-days">00</span><small>Days</small></div>
+                  <div class="countdown-unit"><span id="cd-hours">00</span><small>Hours</small></div>
+                  <div class="countdown-unit"><span id="cd-minutes">00</span><small>Minutes</small></div>
+                  <div class="countdown-unit"><span id="cd-seconds">00</span><small>Seconds</small></div>
+                </div>
+                <p class="countdown-started" id="countdown-started" hidden>The celebration is here</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 5. WEDDING EVENTS — FULL-BLEED ILLUSTRATED POSTER CARDS -->
+        <section class="events-section content-section" id="events" aria-label="Wedding events">
+          <p class="section-kicker reveal-on-scroll">THE CELEBRATIONS</p>
+          <h2 class="reveal-on-scroll">Wedding Events</h2>
+          <p class="section-subtitle reveal-on-scroll" id="events-subtitle">9TH &amp; 10TH · UDAIPUR MARRIOTT HOTEL</p>
+
+          <div class="event-gallery">
+            <!-- Event 1: Welcome Lunch & Mayra (Powder Blue Courtyard Poster) -->
+            <article class="poster-card poster--lunch reveal-on-scroll">
+              <img src="assets/event-welcome-lunch.jpg" alt="" class="poster-bg" loading="lazy" />
+              <div class="poster-overlay poster-overlay--light">
+                <h3 class="poster-script">Welcome Lunch</h3>
+                <p class="poster-type">&amp; MAYRA</p>
+                <p class="poster-date">9<sup>th</sup></p>
+                <p class="poster-month js-month-year">UDAIPUR</p>
+                <p class="poster-time">1 pm Onwards</p>
+                <p class="poster-venue">LOBBY LG</p>
+              </div>
+            </article>
+
+            <!-- Event 2: Sangeet Soirée (Burgundy Velvet Ballroom Poster) -->
+            <article class="poster-card poster--sangeet reveal-on-scroll">
+              <img src="assets/event-sangeet.jpg" alt="" class="poster-bg" loading="lazy" />
+              <div class="poster-overlay poster-overlay--dark">
+                <h3 class="poster-script">Sangeet Soirée</h3>
+                <p class="poster-type">MUSIC &amp; GLAMOUR</p>
+                <p class="poster-date">9<sup>th</sup></p>
+                <p class="poster-month js-month-year">UDAIPUR</p>
+                <p class="poster-time">8 pm Onwards</p>
+                <p class="poster-venue">GRAND CRYSTAL BALLROOM</p>
+              </div>
+            </article>
+
+            <!-- Event 3: Carnival by the Pool (Real Udaipur Marriott Poolside Poster) -->
+            <article class="poster-card poster--pool reveal-on-scroll">
+              <img src="assets/image/IMG_0123.JPG.jpeg" alt="Udaipur Marriott rooftop infinity pool overlooking Aravalli hills" class="poster-bg poster-bg--photo" loading="lazy" />
+              <div class="poster-scrim poster-scrim--pool" aria-hidden="true"></div>
+              <div class="poster-inner-frame" aria-hidden="true"></div>
+              <div class="poster-overlay poster-overlay--pool">
+                <h3 class="poster-script">Carnival by the Pool</h3>
+                <p class="poster-type">SUNLIT REVELRY</p>
+                <p class="poster-date">10<sup>th</sup></p>
+                <p class="poster-month js-month-year">UDAIPUR</p>
+                <p class="poster-time">11:30 am Onwards</p>
+                <p class="poster-venue">POOLSIDE · UDAIPUR MARRIOTT</p>
+              </div>
+            </article>
+
+            <!-- Event 4: Baraat Procession (Ornate Rajasthani Floral Arch Poster) -->
+            <article class="poster-card poster--baraat reveal-on-scroll">
+              <img src="assets/hero-floral.jpg" alt="" class="poster-bg" loading="lazy" />
+              <div class="poster-inner-frame poster-inner-frame--gold" aria-hidden="true"></div>
+              <div class="poster-overlay poster-overlay--baraat">
+                <h3 class="poster-script">Baraat Procession</h3>
+                <p class="poster-type">ROYAL SPLENDOUR</p>
+                <p class="poster-date">10<sup>th</sup></p>
+                <p class="poster-month js-month-year">UDAIPUR</p>
+                <p class="poster-time">6 pm Onwards</p>
+                <p class="poster-venue">LOBBY LG</p>
+              </div>
+            </article>
+
+            <!-- Event 5: The Grand Reception (Starlit Fairy-Light Courtyard Poster) -->
+            <article class="poster-card poster--reception reveal-on-scroll">
+              <img src="assets/event-reception.jpg" alt="" class="poster-bg" loading="lazy" />
+              <div class="poster-overlay poster-overlay--dark">
+                <h3 class="poster-script">The Grand Reception</h3>
+                <p class="poster-type">STARLIT CELEBRATION</p>
+                <p class="poster-date">10<sup>th</sup></p>
+                <p class="poster-month js-month-year">UDAIPUR</p>
+                <p class="poster-time">9 pm Onwards</p>
+                <p class="poster-venue">JASPER COURTYARD</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 6. INTERACTIVE WARDROBE GUIDE — CABINET -> TALL LOOKBOOK POLAROIDS -->
+        <section class="content-section editorial-section" id="wardrobe" aria-label="Wardrobe guide">
+          <h2 class="reveal-on-scroll">Wardrobe Guide</h2>
+          <p class="wardrobe-subtitle reveal-on-scroll">LET’S HELP YOU STYLE FOR THE WEDDING</p>
+
+          <button
+            type="button"
+            class="wardrobe reveal-on-scroll"
+            id="wardrobe-toggle"
+            aria-expanded="false"
+            aria-controls="wardrobe-polaroids"
+            aria-label="Open wardrobe"
+          >
+            <img src="assets/wardrobe-cabinet.jpg" alt="" loading="lazy" />
+            <span class="wardrobe-sign">Open me</span>
+          </button>
+
+          <div id="wardrobe-polaroids" class="wardrobe-polaroids" aria-hidden="true">
+            <!-- Rendered by script.js using tall illustrated lookbook frames -->
+          </div>
+        </section>
+
+        <!-- 7. UDAIPUR WEATHER -->
+        <section id="venue1" class="content-section editorial-section"  aria-label="Weather">
+          <h2 class="reveal-on-scroll" id="weather-heading">Udaipur Weather</h2>
+          <p class="weather-intro reveal-on-scroll" id="weather-intro">
+            Pleasant sunny afternoons over the Aravalli hills,<br class="desktop-break" />
+            golden lake sunsets and crisp, breezy evenings.
+          </p>
+
+          <div class="weather-days reveal-on-scroll">
+            <div class="weather-day">
+              <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 5.66-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <span class="weather-date" id="weather-day1-date">DAY 1 · 9TH</span>
+              <span class="weather-temperature"><span id="weather-day1-high">25</span><span class="degree">°</span></span>
+              <span class="weather-low">
+                <span class="weather-low-temp"><span id="weather-day1-low">11</span><span class="degree">°</span></span>
+                <span class="weather-low-label">overnight</span>
+              </span>
+            </div>
+
+            <div class="weather-day">
+              <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 10V2m-7.07 8.93 1.41 1.41M2 18h2m16 0h2m-2.93-7.07-1.41 1.41M22 22H2m14-16-4 4-4-4m8 12a4 4 0 0 0-8 0"/>
+              </svg>
+              <span class="weather-date" id="weather-day2-date">DAY 2 · 10TH</span>
+              <span class="weather-temperature"><span id="weather-day2-high">24</span><span class="degree">°</span></span>
+              <span class="weather-low">
+                <span class="weather-low-temp"><span id="weather-day2-low">10</span><span class="degree">°</span></span>
+                <span class="weather-low-label">overnight</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. VENUE — CLEAN ISOLATED PALACE WATERCOLOR + REAL UDAIPUR MARRIOTT GALLERY -->
+        <section class="content-section editorial-section"  aria-label="Venue">
+          <h2 class="venue-heading reveal-on-scroll">Where we celebrate</h2>
+          <p class="venue-name reveal-on-scroll" id="venue-name">UDAIPUR MARRIOTT HOTEL</p>
+          <p class="venue-location reveal-on-scroll" id="venue-location">Tiger Hills, Badi Road · Udaipur, Rajasthan</p>
+
+          <img
+            class="venue-artwork reveal-on-scroll"
+            src="assets/venue-udaipur.jpg"
+            alt="Watercolor illustration of a grand Rajasthani palace and reflecting pool"
+            loading="lazy"
+          />
+
+          <div class="venue-action reveal-on-scroll">
+            <button type="button" class="fly-button" id="fly-button">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+              </svg>
+              FLY ME TO THE VENUE
+            </button>
+            <div class="flying-planes" id="flying-planes" aria-hidden="true" hidden>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            </div>
+          </div>
+
+          <!-- Curated Real Udaipur Marriott & City of Lakes Photo Showcase -->
+          <div class="venue-photo-showcase reveal-on-scroll" aria-label="Udaipur Marriott Hotel and City of Lakes gallery">
+            <p class="udaipur-strip-label">GLIMPSES OF UDAIPUR</p>
+            <div class="venue-photo-grid">
+              <figure>
+                <img src="assets/image/IMG_0121.JPG.jpeg" alt="Udaipur Marriott Hotel illuminated at twilight" loading="lazy" />
+                <figcaption>Udaipur Marriott · Twilight</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/image/IMG_0122.JPG.jpeg" alt="Udaipur Marriott Hotel facade" loading="lazy" />
+                <figcaption>The Palace Facade</figcaption>
+              </figure>
+            </div>
+            <div class="venue-photo-trio">
+              <figure><img src="assets/image/IMG_0117.JPG.jpeg" alt="Sunset over Lake Pichola" loading="lazy" /></figure>
+              <figure><img src="assets/image/IMG_0119.JPG.jpeg" alt="Panoramic view of Udaipur City Palace and Lake Palace" loading="lazy" /></figure>
+              <figure><img src="assets/image/IMG_0120.JPG.jpeg" alt="City Palace Udaipur at golden hour" loading="lazy" /></figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. WARM REGARDS -->
+        <section class="content-section editorial-section regards-section" id="regards" aria-label="Warm regards">
+          <p class="section-kicker reveal-on-scroll">UNTIL WE MEET</p>
+          <h2 class="reveal-on-scroll">Warm Regards</h2>
+          <!-- <div class="section-divider reveal-on-scroll" aria-hidden="true">✦</div> -->
+
+          <div class="regards-families reveal-on-scroll">
+            <div class="regards-family">
+              <p class="regards-family-name">Bhutoria Family</p>
+              <p>Lt. Smt. Tara Devi Bhutoria</p>
+              <p>Lt. Shri Jhumarmal Bhutoria</p>
+              <p>Smt. Manju Bhutoria</p>
+              <p>Shri Nirmal Kumar Bhutoria</p>
+              <p>Smt. Suchitra Bhutoria</p>
+              <p>Shri Sudarshan Bhutoria</p>
+              <p class="regards-sub">Nanihal Side</p>
+              <p>Lt. Shri Bimal Kumar Nahata</p>
+              <p>Smt. Sushila Nahata</p>
+            </div>
+
+            <div class="regards-divider" aria-hidden="true"></div>
+
+            <div class="regards-family">
+              <p class="regards-family-name">Dudheriya Family</p>
+              <p>Lt. Smt. Paras Kanwar</p>
+              <p>Shri Bhanwar Lal Ji Dudheriya</p>
+              <p>Smt. Mukta Dudheriya</p>
+              <p>Shri Sagar Dudheriya</p>
+            </div>
+          </div>
+
+          <div class="regards-ornament reveal-on-scroll" aria-hidden="true">❦</div>
+        </section>
+
+        <!-- 10. RSVP -->
+        <section class="content-section editorial-section rsvp-section" id="rsvp" aria-label="RSVP">
+          <div class="help-emblem reveal-on-scroll" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z"/>
+              <path d="M20 16a8 8 0 1 0-16 0"/>
+              <path d="M12 4v4M10 4h4"/>
+            </svg>
+          </div>
+          <h2 class="reveal-on-scroll">RSVP</h2>
+
+          <form class="rsvp-form reveal-on-scroll" id="rsvp-form">
+            <div class="rsvp-form-ornament" aria-hidden="true">✦</div>
+            <p class="rsvp-form-title">Kindly respond</p>
+
+            <div class="rsvp-fields">
+              <label class="rsvp-field">
+                <span>Your name <span aria-hidden="true">*</span></span>
+                <input name="name" type="text" autocomplete="name" required placeholder="Full name" />
+              </label>
+              <label class="rsvp-field">
+                <span>Contact number <span aria-hidden="true">*</span></span>
+                <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="Phone number" />
+              </label>
+              <label class="rsvp-field">
+                <span>Spill the Love! 💌 Leave a Message for the Couple</span>
+                <textarea name="message" rows="3" placeholder="Your message"></textarea>
+              </label>
+            </div>
+
+            <button class="rsvp-submit" type="submit">
+              SEND RSVP <span aria-hidden="true">→</span>
+            </button>
+            <p class="rsvp-form-note" id="rsvp-form-note">Your response confirms your celebration wishes.</p>
+            <div class="rsvp-success" id="rsvp-success" role="status" aria-live="polite" hidden>
+              ✦ Thank you! We can’t wait to celebrate with you.
+            </div>
+          </form>
+
+          <p class="rsvp-line reveal-on-scroll">
+            For any assistance with the celebration reach out to our Hospitality Team at
+            <a class="rsvp-number" id="rsvp-phone-link" href="tel:++91 96362 82219">+91 96362 82219</a>
+          </p>
+        </section>
+
+        <footer class="site-credit reveal-on-scroll">
+          <p>Celebrating <span class="site-credit-handle">Vikram &amp; Sakshi</span> · Udaipur</p>
+        </footer>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         FIXED BOTTOM SECTION NAVIGATION
+         Placed directly under <main> (OUTSIDE .invitation-flow) so
+         NO transform ancestor can ever break position:fixed!
+         ========================================================= -->
+    <nav class="section-nav" id="section-nav" aria-label="Wedding sections" hidden>
+      <a href="#home" class="is-active" aria-current="location">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+          <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+        <span>HOME</span>
+      </a>
+      <a href="#events">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5.8 11.3 2 22l10.7-3.79"/>
+          <path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01"/>
+          <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/>
+          <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/>
+        </svg>
+        <span>EVENTS</span>
+      </a>
+      <a href="#wardrobe">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+        </svg>
+        <span>WARDROBE</span>
+      </a>
+      <a href="#weather">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v2m-7.07.93 1.41 1.41M20 12h2m-2.93-7.07-1.41 1.41"/>
+          <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/>
+          <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>
+        </svg>
+        <span>WEATHER</span>
+      </a>
+      <a href="#venue">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>VENUE</span>
+      </a>
+      <a href="#regards">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+        </svg>
+        <span>REGARDS</span>
+      </a>
+      <a href="#rsvp">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/>
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+        </svg>
+        <span>RSVP</span>
+      </a>
+    </nav>
+
+    <!-- Confetti Layer -->
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true" hidden></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

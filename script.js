@@ -1,0 +1,740 @@
+/* ==========================================================================
+   VIKRAM & SAKSHI — EASY EDIT CONFIGURATION
+   Update month/year, phone number, Google Form RSVP URL, or music here!
+   ========================================================================== */
+const WEDDING_CONFIG = {
+  monthLabel: "SAVE THE DATES",
+  monthYearOnPosters: "UDAIPUR", // Replace with e.g. "FEBRUARY 2027" once finalized
+  dayOne: "9",
+  dayOneSup: "th",
+  dayTwo: "10",
+  dayTwoSup: "th",
+  yearLabel: "",
+  eventsSubtitle: "9TH & 10TH · UDAIPUR MARRIOTT HOTEL",
+
+  // ISO timestamp for live countdown (set once month & year are confirmed)
+  countdownTargetISO: null, // Example: "2027-02-09T13:00:00+05:30"
+
+  weather: {
+    heading: "Udaipur Weather",
+    intro: "Pleasant sunny afternoons over the Aravalli hills, golden lake sunsets and crisp, breezy evenings.",
+    day1: { label: "DAY 1 · 9TH", high: 25, low: 11 },
+    day2: { label: "DAY 2 · 10TH", high: 24, low: 10 },
+  },
+
+  venue: {
+    name: "UDAIPUR MARRIOTT HOTEL",
+    location: "Tiger Hills, Badi Road · Udaipur, Rajasthan",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Udaipur+Marriott+Hotel+Tiger+Hills+Udaipur+Rajasthan",
+  },
+
+  hospitalityPhone: "+91 00000 00000",
+
+  // Optional Google Form endpoint for RSVP
+  googleFormAction: "",
+  googleFormFields: {
+    name: "entry.000000001",
+    phone: "entry.000000002",
+    message: "entry.000000003",
+  },
+
+  // Optional opening video candidates (drop file into assets/ to activate automatically)
+  openingVideos: ["assets/opening-video.webm", "assets/opening-video.mp4"],
+
+  // Drop custom wedding music at assets/music.mp3
+  musicFilePath: "assets/music.mp3",
+
+  // Wardrobe lookbook Polaroids (all 5 events)
+  wardrobe: [
+    {
+      image: "assets/wardrobe-welcome.jpg",
+      hasBuiltInFrame: true,
+      date: "9th · 1:00 PM",
+      event: "Welcome Lunch & Mayra",
+      dressCode: "Daylight Pastels",
+      women: "Women – Light Indowesterns, Kaftans, Smart Co-ords",
+      men: "Men – Pastel Kurtas & Nehru Jackets",
+      swatches: ["#f2d0d4", "#d8b46d", "#fdfaf3", "#a8c5bc"],
+    },
+    {
+      image: "assets/wardrobe-sangeet.jpg",
+      hasBuiltInFrame: true,
+      date: "9th · 8:00 PM",
+      event: "Sangeet Soirée",
+      dressCode: "Noir & Shimmer",
+      women: "Women – Sequined Sarees, Velvet Lehengas, Gowns",
+      men: "Men – Tuxedos & Embroidered Bandhgalas",
+      swatches: ["#1c1e1f", "#5e2430", "#c99d4d", "#d4cbc0"],
+    },
+    {
+      image: "assets/image/IMG_0123.JPG.jpeg",
+      hasBuiltInFrame: false,
+      date: "10th · 11:30 AM",
+      event: "Carnival by the Pool",
+      dressCode: "Bright Resort Chic",
+      women: "Women – Breezy Dresses, Organza Co-ords, Kaftans",
+      men: "Men – Linen Shirts & Light Resort Kurtas",
+      swatches: ["#f2c14e", "#e88b76", "#7ec4cf", "#faf4e6"],
+    },
+    {
+      image: "assets/hero-floral.jpg",
+      hasBuiltInFrame: false,
+      date: "10th · 6:00 PM",
+      event: "Baraat Procession",
+      dressCode: "Royal Festive",
+      women: "Women – Heritage Lehengas, Silk Sarees & Shararas",
+      men: "Men – Embroidered Kurta Sets & Sherwanis",
+      swatches: ["#8c3140", "#4b6043", "#c99d4d", "#f3d9ca"],
+    },
+    {
+      image: "assets/event-reception.jpg",
+      hasBuiltInFrame: false,
+      date: "10th · 9:00 PM",
+      event: "The Grand Reception",
+      dressCode: "Regal Evening",
+      women: "Women – Champagne Lehengas, Sarees & Gowns",
+      men: "Men – Classic Bandhgalas & Formal Suits",
+      swatches: ["#2d3126", "#b58d46", "#efe5cf", "#5b5548"],
+    },
+  ],
+};
+
+/* ==========================================================================
+   INITIALIZATION
+   ========================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  applyConfig();
+  renderWardrobePolaroids();
+  initOpeningVideo();
+  initSoundToggle();
+  initScratchCard();
+  initWardrobeCabinet();
+  initFlyToVenue();
+  initRsvpForm();
+});
+
+function applyConfig() {
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el && text !== undefined) el.textContent = text;
+  };
+
+  setText("events-subtitle", WEDDING_CONFIG.eventsSubtitle);
+  setText("date-month-label", WEDDING_CONFIG.monthLabel);
+  setText("date-year-label", WEDDING_CONFIG.yearLabel);
+  document.querySelectorAll(".js-month-year").forEach((el) => {
+    el.textContent = WEDDING_CONFIG.monthYearOnPosters;
+  });
+
+  const day1El = document.getElementById("date-day-one");
+  const day2El = document.getElementById("date-day-two");
+  if (day1El) day1El.innerHTML = `${WEDDING_CONFIG.dayOne}<sup>${WEDDING_CONFIG.dayOneSup}</sup>`;
+  if (day2El) day2El.innerHTML = `${WEDDING_CONFIG.dayTwo}<sup>${WEDDING_CONFIG.dayTwoSup}</sup>`;
+
+  setText("weather-heading", WEDDING_CONFIG.weather.heading);
+  setText("weather-intro", WEDDING_CONFIG.weather.intro);
+  setText("weather-day1-date", WEDDING_CONFIG.weather.day1.label);
+  setText("weather-day1-high", WEDDING_CONFIG.weather.day1.high);
+  setText("weather-day1-low", WEDDING_CONFIG.weather.day1.low);
+  setText("weather-day2-date", WEDDING_CONFIG.weather.day2.label);
+  setText("weather-day2-high", WEDDING_CONFIG.weather.day2.high);
+  setText("weather-day2-low", WEDDING_CONFIG.weather.day2.low);
+
+  setText("venue-name", WEDDING_CONFIG.venue.name);
+  setText("venue-location", WEDDING_CONFIG.venue.location);
+
+  const phoneLink = document.getElementById("rsvp-phone-link");
+  if (phoneLink) {
+    phoneLink.textContent = WEDDING_CONFIG.hospitalityPhone;
+    phoneLink.href = `tel:${WEDDING_CONFIG.hospitalityPhone.replace(/\s+/g, "")}`;
+  }
+}
+
+/* ==========================================================================
+   AMBIENT SOUND ENGINE (assets/music.mp3 with soft Raag-inspired fallback)
+   ========================================================================== */
+let audioCtx = null;
+let chimeTimer = null;
+let isMuted = false;
+let usingMp3 = false;
+
+function startAmbientAudio() {
+  const audioEl = document.getElementById("bg-audio");
+  if (audioEl && WEDDING_CONFIG.musicFilePath) {
+    audioEl.src = WEDDING_CONFIG.musicFilePath;
+    audioEl.volume = 0;
+    audioEl
+      .play()
+      .then(() => {
+        usingMp3 = true;
+        fadeInAudio(audioEl, 0.85, 3000);
+      })
+      .catch(() => {
+        usingMp3 = false;
+        startSoftChimeSynth();
+      });
+  } else {
+    startSoftChimeSynth();
+  }
+}
+
+function fadeInAudio(el, targetVol, duration) {
+  const start = performance.now();
+  const tick = (now) => {
+    const p = Math.min((now - start) / duration, 1);
+    el.volume = targetVol * p;
+    if (p < 1 && !el.muted) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function startSoftChimeSynth() {
+  if (chimeTimer || isMuted) return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  } catch {
+    return;
+  }
+
+  const notes = [261.63, 293.66, 329.63, 369.99, 392.0, 440.0, 493.88, 523.25];
+  const pattern = [0, 2, 4, 6, 4, 2, 1, 3, 5, 7, 4, 2];
+  let idx = 0;
+
+  const playNote = () => {
+    if (isMuted || !audioCtx || audioCtx.state !== "running") return;
+    const freq = notes[pattern[idx % pattern.length]];
+    idx += 1;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    const now = audioCtx.currentTime;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.028, now + 0.18);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 2.5);
+  };
+
+  playNote();
+  chimeTimer = window.setInterval(playNote, 1750);
+}
+
+function initSoundToggle() {
+  const btn = document.getElementById("sound-toggle");
+  const iconOn = document.getElementById("icon-sound-on");
+  const iconOff = document.getElementById("icon-sound-off");
+  const audioEl = document.getElementById("bg-audio");
+  if (!btn) return;
+
+  btn.addEventListener("click", () => {
+    isMuted = !isMuted;
+    iconOn.hidden = isMuted;
+    iconOff.hidden = !isMuted;
+    btn.setAttribute("aria-label", isMuted ? "Unmute music" : "Mute music");
+    btn.setAttribute("title", isMuted ? "Unmute music" : "Mute music");
+
+    if (usingMp3 && audioEl) {
+      audioEl.muted = isMuted;
+      if (!isMuted) audioEl.play().catch(() => {});
+    } else if (isMuted && chimeTimer) {
+      window.clearInterval(chimeTimer);
+      chimeTimer = null;
+    } else if (!isMuted) {
+      startSoftChimeSynth();
+    }
+  });
+}
+
+/* ==========================================================================
+   1. ZERO-CONTROLS OPENING VIDEO (exact shreynandini.life behavior)
+      - 1st click anywhere: hides prompt, starts video + music fade-in
+      - 2nd click while playing (or ended): skips smoothly to the invite
+      - Seamless palace-door fallback if no opening-video.webm/mp4 exists yet
+   ========================================================================== */
+function initOpeningVideo() {
+  const screen = document.getElementById("envelope-screen");
+  const video = document.getElementById("opening-video");
+  const fallback = document.getElementById("cinematic-intro");
+  const doors = document.getElementById("cinematic-doors");
+  const prompt = document.getElementById("envelope-prompt");
+  const flow = document.getElementById("invitation-flow");
+  const nav = document.getElementById("section-nav");
+  const petals = document.getElementById("petal-shower");
+  const soundBtn = document.getElementById("sound-toggle");
+
+  if (!screen || !flow) return;
+
+  let started = false;
+  let finished = false;
+  let usingRealVideo = false;
+  let fallbackTimer = null;
+
+  // Probe optional opening video cleanly (works on both http:// and file://)
+  const candidates = Array.isArray(WEDDING_CONFIG.openingVideos)
+    ? WEDDING_CONFIG.openingVideos
+    : [];
+
+  function tryLoadCandidate(index) {
+    if (!video || index >= candidates.length || finished || started) return;
+    const url = candidates[index];
+    const probe = document.createElement("video");
+    probe.preload = "metadata";
+    probe.muted = true;
+    const cleanup = () => {
+      probe.onloadedmetadata = null;
+      probe.onerror = null;
+    };
+    probe.onloadedmetadata = () => {
+      cleanup();
+      if (started || finished) return;
+      video.src = url;
+      video.hidden = false;
+      video.load();
+      if (fallback) fallback.hidden = true;
+      usingRealVideo = true;
+    };
+    probe.onerror = () => {
+      cleanup();
+      tryLoadCandidate(index + 1);
+    };
+    probe.src = url;
+  }
+
+  tryLoadCandidate(0);
+
+  // Reveal main site, fixed bottom navbar, and petals
+  const enterSite = () => {
+    if (finished) return;
+    finished = true;
+    if (fallbackTimer) {
+      window.clearTimeout(fallbackTimer);
+      fallbackTimer = null;
+    }
+    if (video) video.pause();
+    flow.classList.add("is-entering");
+    flow.hidden = false;
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        flow.classList.remove("is-entering");
+      });
+    });
+    if (nav) nav.hidden = false;
+    if (petals) petals.hidden = false;
+    if (soundBtn) soundBtn.hidden = false;
+    screen.classList.add("envelope-finishing");
+
+    initScrollReveal();
+    initScrollSpy();
+    initSwipeCue();
+    window.dispatchEvent(new Event("resize"));
+
+    window.setTimeout(() => {
+      screen.hidden = true;
+    }, 760);
+  };
+
+  if (video) {
+    video.addEventListener("ended", enterSite);
+    video.addEventListener("error", () => {
+      if (started && !finished) {
+        usingRealVideo = false;
+        video.hidden = true;
+        if (fallback) fallback.hidden = false;
+        if (doors) doors.classList.add("is-parting");
+        fallbackTimer = window.setTimeout(enterSite, 1650);
+      }
+    });
+  }
+
+  const runDoorReveal = () => {
+    if (video) video.hidden = true;
+    if (fallback) fallback.hidden = false;
+    if (doors) doors.classList.add("is-parting");
+    fallbackTimer = window.setTimeout(enterSite, 1500);
+  };
+
+  const handleTap = () => {
+    if (finished) return;
+    if (!started) {
+      started = true;
+      if (prompt) prompt.style.opacity = "0";
+      if (soundBtn) soundBtn.hidden = false;
+      startAmbientAudio();
+
+      if (usingRealVideo && video) {
+        video.currentTime = 0;
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(runDoorReveal);
+        }
+      } else {
+        runDoorReveal();
+      }
+    } else {
+      // 2nd click while playing skips directly to the invitation (matches shreynandini.life)
+      enterSite();
+    }
+  };
+
+  screen.addEventListener("click", handleTap);
+  screen.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      handleTap();
+    }
+  });
+}
+
+/* ==========================================================================
+   SWIPE CUE AUTO-DISMISS
+   ========================================================================== */
+function initSwipeCue() {
+  const cue = document.getElementById("swipe-cue");
+  if (!cue) return;
+  const hide = () => cue.classList.add("is-hidden");
+  window.addEventListener("scroll", hide, { passive: true, once: true });
+  window.addEventListener("touchmove", hide, { passive: true, once: true });
+}
+
+/* ==========================================================================
+   SCROLL REVEAL OBSERVER
+   ========================================================================== */
+function initScrollReveal() {
+  const targets = document.querySelectorAll(".reveal-on-scroll");
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+}
+
+/* ==========================================================================
+   FIXED BOTTOM NAVBAR SCROLL-SPY (matches shreynandini.life exactly)
+   ========================================================================== */
+function initScrollSpy() {
+  const nav = document.getElementById("section-nav");
+  if (!nav) return;
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const ids = links.map((a) => a.getAttribute("href").slice(1));
+
+  let raf = 0;
+  let lastActive = "";
+
+  const update = () => {
+    window.cancelAnimationFrame(raf);
+    raf = window.requestAnimationFrame(() => {
+      const marker = window.innerHeight * 0.45;
+      let activeId = ids[0];
+
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= marker) activeId = id;
+      }
+
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) {
+        activeId = ids[ids.length - 1];
+      }
+
+      if (activeId === lastActive) return;
+      lastActive = activeId;
+
+      links.forEach((a) => {
+        const match = a.getAttribute("href") === `#${activeId}`;
+        a.classList.toggle("is-active", match);
+        if (match) {
+          a.setAttribute("aria-current", "location");
+          nav.scrollTo({
+            left: a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2,
+            behavior: "smooth",
+          });
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+    });
+  };
+
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+}
+
+/* ==========================================================================
+   4. SCRATCH TO REVEAL DATE + 78-PIECE CONFETTI + COUNTDOWN
+   ========================================================================== */
+function initScratchCard() {
+  const canvas = document.getElementById("scratch-canvas");
+  const countdownEl = document.getElementById("countdown");
+  if (!canvas) return;
+
+  let revealed = false;
+  let drawing = false;
+  let lastPoint = null;
+  let downPoint = null;
+
+  const drawFoil = () => {
+    if (revealed) return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return;
+
+    const cs = getComputedStyle(document.documentElement);
+    const dark = cs.getPropertyValue("--scratch-dark").trim() || "#c99d4d";
+    const light = cs.getPropertyValue("--scratch-light").trim() || "#f0dfad";
+    const ink = cs.getPropertyValue("--scratch-ink").trim() || "#5a3c1f";
+
+    ctx.scale(dpr, dpr);
+    const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+    grad.addColorStop(0, dark);
+    grad.addColorStop(0.45, light);
+    grad.addColorStop(1, dark);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.fillStyle = ink;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = '500 12px "Cinzel", Georgia, serif';
+    ctx.fillText("SCRATCH TO REVEAL THE DATE", rect.width / 2, rect.height / 2, rect.width - 20);
+  };
+
+  const reveal = () => {
+    if (revealed) return;
+    revealed = true;
+    canvas.remove();
+    launchConfetti();
+    startCountdownIfConfigured(countdownEl);
+  };
+
+  const scratchAt = (ev) => {
+    if (!drawing || revealed) return;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    const scale = canvas.width / rect.width;
+    const pt = { x: (ev.clientX - rect.left) * scale, y: (ev.clientY - rect.top) * scale };
+
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineWidth = 48 * scale;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(lastPoint ? lastPoint.x : pt.x, lastPoint ? lastPoint.y : pt.y);
+    ctx.lineTo(pt.x, pt.y);
+    ctx.stroke();
+    lastPoint = pt;
+
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let cleared = 0;
+    let total = 0;
+    const step = Math.max(1, Math.round(14 * scale));
+    for (let y = 0; y < canvas.height; y += step) {
+      for (let x = 0; x < canvas.width; x += step) {
+        total += 1;
+        if ((data[(y * canvas.width + x) * 4 + 3] ?? 255) < 128) cleared += 1;
+      }
+    }
+    if (total > 0 && cleared / total > 0.33) reveal();
+  };
+
+  canvas.addEventListener("pointerdown", (ev) => {
+    drawing = true;
+    lastPoint = null;
+    downPoint = { x: ev.clientX, y: ev.clientY };
+    canvas.setPointerCapture(ev.pointerId);
+    scratchAt(ev);
+  });
+  canvas.addEventListener("pointermove", scratchAt);
+  canvas.addEventListener("pointerup", (ev) => {
+    if (downPoint && Math.hypot(ev.clientX - downPoint.x, ev.clientY - downPoint.y) < 8) reveal();
+    drawing = false;
+    lastPoint = null;
+    downPoint = null;
+  });
+  canvas.addEventListener("pointercancel", () => {
+    drawing = false;
+    lastPoint = null;
+    downPoint = null;
+  });
+
+  drawFoil();
+  window.addEventListener("resize", drawFoil);
+}
+
+function launchConfetti() {
+  const layer = document.getElementById("confetti-layer");
+  if (!layer) return;
+  layer.innerHTML = "";
+  layer.hidden = false;
+
+  for (let i = 0; i < 78; i += 1) {
+    const piece = document.createElement("span");
+    piece.className = `confetti-piece confetti-${i % 4}`;
+    piece.style.left = `${(i * 37 + 11) % 100}%`;
+    piece.style.animationDelay = `${(i % 9) * 0.11}s`;
+    piece.style.animationDuration = `${2.2 + (i % 5) * 0.28}s`;
+    piece.style.rotate = `${(i * 73) % 360}deg`;
+    layer.appendChild(piece);
+  }
+
+  window.setTimeout(() => {
+    layer.hidden = true;
+    layer.innerHTML = "";
+  }, 4600);
+}
+
+function startCountdownIfConfigured(countdownEl) {
+  if (!countdownEl || !WEDDING_CONFIG.countdownTargetISO) return;
+  const target = new Date(WEDDING_CONFIG.countdownTargetISO).getTime();
+  if (Number.isNaN(target)) return;
+
+  const unitsEl = document.getElementById("countdown-units");
+  const startedEl = document.getElementById("countdown-started");
+  const setPad = (id, v) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = String(v).padStart(2, "0");
+  };
+
+  countdownEl.hidden = false;
+  const update = () => {
+    const diff = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    if (diff === 0) {
+      unitsEl.hidden = true;
+      startedEl.hidden = false;
+      return;
+    }
+    setPad("cd-days", Math.floor(diff / 86400));
+    setPad("cd-hours", Math.floor((diff % 86400) / 3600));
+    setPad("cd-minutes", Math.floor((diff % 3600) / 60));
+    setPad("cd-seconds", diff % 60);
+  };
+  update();
+  window.setInterval(update, 1000);
+}
+
+/* ==========================================================================
+   6. TALL WARDROBE LOOKBOOK POLAROIDS
+   ========================================================================== */
+function renderWardrobePolaroids() {
+  const container = document.getElementById("wardrobe-polaroids");
+  if (!container) return;
+
+  container.innerHTML = WEDDING_CONFIG.wardrobe
+    .map(
+      (item, index) => `
+      <div class="polaroid" style="--polaroid-index: ${index}">
+        <div class="polaroid-photo-wrap">
+          <img class="polaroid-photo" src="${item.image}" alt="${item.dressCode} wardrobe inspiration for ${item.event}" />
+          <div class="polaroid-frame-text ${item.hasBuiltInFrame ? "" : "polaroid-frame-text--card"}">
+            <h3 class="polaroid-look-title">${item.dressCode}</h3>
+            <p class="polaroid-look-lines">${item.women}<br />${item.men}</p>
+            <div class="polaroid-dots" aria-hidden="true">
+              ${item.swatches.map((hex) => `<span style="background:${hex}"></span>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="polaroid-detail"><span>DATE</span><span>${item.date}</span></div>
+        <div class="polaroid-detail"><span>EVENT</span><strong>${item.event}</strong></div>
+        <div class="polaroid-detail"><span>DRESS CODE</span><span>${item.dressCode}</span></div>
+      </div>`
+    )
+    .join("");
+}
+
+function initWardrobeCabinet() {
+  const btn = document.getElementById("wardrobe-toggle");
+  const deck = document.getElementById("wardrobe-polaroids");
+  if (!btn || !deck) return;
+
+  btn.addEventListener("click", () => {
+    btn.classList.add("is-opening");
+    btn.setAttribute("aria-expanded", "true");
+    deck.classList.add("is-open");
+    deck.setAttribute("aria-hidden", "false");
+  });
+}
+
+/* ==========================================================================
+   8. FLY ME TO THE VENUE
+   ========================================================================== */
+function initFlyToVenue() {
+  const btn = document.getElementById("fly-button");
+  const planes = document.getElementById("flying-planes");
+  if (!btn || !planes) return;
+
+  btn.addEventListener("click", () => {
+    if (btn.disabled) return;
+    btn.disabled = true;
+    planes.hidden = false;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(() => {
+      if (WEDDING_CONFIG.venue.mapsUrl) {
+        window.open(WEDDING_CONFIG.venue.mapsUrl, "_blank", "noopener,noreferrer");
+      }
+      window.setTimeout(() => {
+        planes.hidden = true;
+        btn.disabled = false;
+      }, 600);
+    }, prefersReduced ? 100 : 1250);
+  });
+}
+
+/* ==========================================================================
+   10. RSVP FORM
+   ========================================================================== */
+function initRsvpForm() {
+  const form = document.getElementById("rsvp-form");
+  const success = document.getElementById("rsvp-success");
+  const note = document.getElementById("rsvp-form-note");
+  if (!form) return;
+
+  form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    if (WEDDING_CONFIG.googleFormAction) {
+      const fd = new FormData(form);
+      const sf = document.createElement("form");
+      sf.action = WEDDING_CONFIG.googleFormAction;
+      sf.method = "POST";
+      sf.target = "_blank";
+      sf.rel = "noopener noreferrer";
+      Object.entries(WEDDING_CONFIG.googleFormFields).forEach(([k, entryId]) => {
+        const inp = document.createElement("input");
+        inp.type = "hidden";
+        inp.name = entryId;
+        inp.value = fd.get(k) || "";
+        sf.appendChild(inp);
+      });
+      document.body.appendChild(sf);
+      sf.submit();
+      sf.remove();
+    }
+    if (success) success.hidden = false;
+    if (note) note.hidden = true;
+    form.reset();
+    launchConfetti();
+  });
+}
