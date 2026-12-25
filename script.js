@@ -738,3 +738,40 @@ function initRsvpForm() {
     launchConfetti();
   });
 }
+
+
+// contact us js
+
+emailjs.init({
+        publicKey: "ogscjkJi4ReDGr4LJ",
+    });
+
+    const contactForm = document.getElementById("rsvp-form");
+
+    contactForm.addEventListener("submit", function(event) {
+  
+      console.log("Form submitted");
+        event.preventDefault();
+
+        const btn = document.getElementsByClassName("rsvp-submit")[0];
+        btn.disabled = true;
+        btn.innerText = "Sending...";
+
+        emailjs.sendForm(
+            "service_6ada48p",
+            "template_agok1ov",
+            this
+        )
+        .then(() => {
+            alert("Message sent successfully!");
+            contactForm.reset();
+        })
+        .catch((error) => {
+            console.log("Email Error:", error);
+            alert("Message failed! Please try again.");
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.innerText = "Send Message";
+        });
+    });
