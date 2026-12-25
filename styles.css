@@ -1094,7 +1094,7 @@ button, input, textarea { font-family: inherit; }
 .confetti-3 { background: var(--paper); border: 1px solid var(--gold); border-radius: 50%; width: 7px; height: 7px; }
 
 .reveal-on-scroll { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1); }
-.reveal-on-scroll.is-visible { opacity: 1; transform: none; overflow-y:scroll; }
+.reveal-on-scroll.is-visible { opacity: 1; transform: none; overflow-y:auto; }
 
 @keyframes invitation-exit { to { opacity: 0; } }
 @keyframes invitation-fade-in { from { opacity: 0; } to { opacity: 1; } }
