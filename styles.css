@@ -854,8 +854,13 @@ button, input, textarea { font-family: inherit; }
 
 .poster--reception .poster-overlay--dark { padding-top: 25%; }
 
-.poster-overlay--pool { color: #2b444a; padding-top: 22%; }
-.poster-overlay--pool .poster-script { color: #1f4e56; }
+.poster-overlay--pool { color: #2b4e54; padding-top: 37%; padding-left: 16%; padding-right: 16%; }
+.poster-overlay--pool .poster-script { color: #1b525a; font-size: clamp(35px, 8.2vw, 50px); line-height: 0.98; }
+.poster-overlay--pool .poster-type { color: #b26e45; margin-top: 8px; }
+.poster-overlay--pool .poster-date { margin-top: 10px; color: #1b525a; }
+.poster-overlay--pool .poster-month { color: #6e5938; }
+.poster-overlay--pool .poster-time { margin-top: 12px; color: #1b525a; }
+.poster-overlay--pool .poster-venue { color: #6e5938; font-size: clamp(11px, 2.3vw, 13.5px); }
 
 .poster-overlay--baraat { color: #5b4827; padding-top: 59%; }
 .poster-overlay--baraat .poster-script { color: #6b4a20; font-size: clamp(29px, 6.2vw, 40px); }

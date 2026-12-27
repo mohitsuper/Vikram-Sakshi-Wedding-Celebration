@@ -67,7 +67,7 @@ const WEDDING_CONFIG = {
       swatches: ["#1c1e1f", "#5e2430", "#c99d4d", "#d4cbc0"],
     },
     {
-      image: "assets/image/IMG_0123.JPG.jpeg",
+      image: "assets/event-pool-carnival.jpg",
       hasBuiltInFrame: false,
       date: "10th · 11:30 AM",
       event: "Carnival by the Pool",
