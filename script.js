@@ -654,7 +654,7 @@ function initRsvpForm() {
 // contact us js
 
 emailjs.init({
-        publicKey: "ogscjkJi4ReDGr4LJ",
+        publicKey: "D9rAKg3_Wr24aytRp",
     });
 
     const contactForm = document.getElementById("rsvp-form");
@@ -669,8 +669,8 @@ emailjs.init({
         btn.innerText = "Sending...";
 
         emailjs.sendForm(
-            "service_6ada48p",
-            "template_agok1ov",
+            "service_ram31ha",
+            "template_k82ov1f",
             this
         )
         .then(() => {
