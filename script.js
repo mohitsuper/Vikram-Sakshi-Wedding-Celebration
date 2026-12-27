@@ -28,7 +28,7 @@ const WEDDING_CONFIG = {
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Udaipur+Marriott+Hotel+Tiger+Hills+Udaipur+Rajasthan",
   },
 
-  hospitalityPhone: "+91 96362 82219",
+  hospitalityPhone: "+91 6377 176 443",
 
   // Optional Google Form endpoint for RSVP
   googleFormAction: "",
@@ -264,6 +264,7 @@ function initEnvelopeCover() {
   const nav = document.getElementById("section-nav");
   const petals = document.getElementById("petal-shower");
   const soundBtn = document.getElementById("sound-toggle");
+  const contactBtns = document.getElementById("floating-contact");
 
   if (!cover || !flow) return;
 
@@ -276,6 +277,7 @@ function initEnvelopeCover() {
     if (nav) nav.hidden = false;
     if (petals) petals.hidden = false;
     if (soundBtn) soundBtn.hidden = false;
+    if (contactBtns) contactBtns.hidden = false;
 
     initScrollReveal();
     initScrollSpy();

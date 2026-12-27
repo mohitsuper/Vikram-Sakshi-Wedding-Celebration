@@ -1145,9 +1145,79 @@ button, input, textarea { font-family: inherit; }
 .rsvp-submit span { font: 400 20px/1 var(--font-display); }
 .rsvp-form-note { text-align: center; color: var(--muted-foreground); font: 400 11px/1.5 var(--font-body); margin: 13px auto 0; }
 .rsvp-success { margin-top: 14px; padding: 12px 14px; border: 1px solid rgba(181, 141, 70, 0.5); border-radius: 4px; background: rgba(240, 223, 173, 0.25); color: var(--olive); text-align: center; font: italic 500 16px/1.4 var(--font-display); }
-.rsvp-line { max-width: 435px; font: italic 400 20px/1.5 var(--font-display); margin: 26px auto 0; }
-.rsvp-number { color: var(--olive); font: 500 16px var(--font-ceremonial); border-bottom: 1px solid var(--gold); white-space: nowrap; padding-bottom: 2px; font-style: normal; text-decoration: none; }
+.rsvp-line { max-width: 445px; font: italic 400 19.5px/1.55 var(--font-display); margin: 26px auto 0; }
+.rsvp-number { color: var(--olive); font: 500 15.5px var(--font-ceremonial); border-bottom: 1px solid var(--gold); white-space: nowrap; padding-bottom: 2px; font-style: normal; text-decoration: none; }
 .rsvp-number:hover { color: var(--gold); }
+.rsvp-contact-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px auto 0;
+}
+.rsvp-meta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--olive);
+  font: 500 12.5px/1.4 var(--font-body);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(181, 141, 70, 0.45);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.rsvp-meta-link svg { color: var(--gold); flex-shrink: 0; }
+.rsvp-meta-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+.rsvp-meta-sep { color: var(--gold); opacity: 0.7; }
+
+/* Minimal Theme-Matched Floating Contact Buttons (bottom-right above navbar) */
+.floating-contact {
+  position: fixed;
+  right: max(14px, calc(50vw - 332px));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 74px);
+  z-index: 32;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.floating-contact-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 5px 16px rgba(42, 49, 32, 0.2);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.floating-contact-btn:hover { transform: translateY(-2px); }
+.floating-contact-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.floating-contact-btn--gmail {
+  background: rgba(253, 250, 243, 0.92);
+  border: 1px solid rgba(181, 141, 70, 0.65);
+  color: var(--olive);
+}
+.floating-contact-btn--gmail:hover {
+  background: var(--paper);
+  color: var(--gold);
+}
+
+.floating-contact-btn--whatsapp {
+  background: #3f4832;
+  border: 1px solid rgba(226, 193, 121, 0.78);
+  color: #e2c179;
+}
+.floating-contact-btn--whatsapp:hover {
+  background: #4e593e;
+  color: #f0d797;
+}
 
 /* Footer — single clean rule clearing the fixed bottom navbar */
 .site-credit { text-align: center; padding: 0 8% 124px; }
