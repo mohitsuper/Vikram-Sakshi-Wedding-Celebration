@@ -275,16 +275,32 @@ button, input, textarea { font-family: inherit; }
   animation: petal-drift var(--petal-duration) linear var(--petal-delay) infinite;
 }
 .petal:nth-child(2n) { background: var(--petal-lilac); width: 7px; height: 10px; }
+.petal:nth-child(3n) { background: var(--scratch-light); width: 8px; height: 11px; }
 
-.petal-1 { --petal-x: 8%;  --petal-delay: -3s;  --petal-duration: 19s; --petal-sway: 32px; }
-.petal-2 { --petal-x: 21%; --petal-delay: -12s; --petal-duration: 23s; --petal-sway: -27px; }
-.petal-3 { --petal-x: 35%; --petal-delay: -7s;  --petal-duration: 21s; --petal-sway: 21px; }
-.petal-4 { --petal-x: 48%; --petal-delay: -18s; --petal-duration: 26s; --petal-sway: -19px; }
-.petal-5 { --petal-x: 61%; --petal-delay: -2s;  --petal-duration: 25s; --petal-sway: 26px; }
-.petal-6 { --petal-x: 73%; --petal-delay: -14s; --petal-duration: 20s; --petal-sway: -34px; }
-.petal-7 { --petal-x: 89%; --petal-delay: -9s;  --petal-duration: 24s; --petal-sway: 24px; }
-.petal-8 { --petal-x: 96%; --petal-delay: -21s; --petal-duration: 27s; --petal-sway: -25px; }
-.petal-9 { --petal-x: 15%; --petal-delay: -18s; --petal-duration: 28s; --petal-sway: 30px; }
+.petal-1  { --petal-x: 4%;  --petal-delay: -3s;  --petal-duration: 15s; --petal-sway: 32px; }
+.petal-2  { --petal-x: 11%; --petal-delay: -12s; --petal-duration: 19s; --petal-sway: -27px; }
+.petal-3  { --petal-x: 17%; --petal-delay: -7s;  --petal-duration: 17s; --petal-sway: 21px; }
+.petal-4  { --petal-x: 24%; --petal-delay: -18s; --petal-duration: 21s; --petal-sway: -19px; }
+.petal-5  { --petal-x: 31%; --petal-delay: -2s;  --petal-duration: 18s; --petal-sway: 26px; }
+.petal-6  { --petal-x: 38%; --petal-delay: -14s; --petal-duration: 14s; --petal-sway: -34px; }
+.petal-7  { --petal-x: 45%; --petal-delay: -9s;  --petal-duration: 20s; --petal-sway: 24px; }
+.petal-8  { --petal-x: 52%; --petal-delay: -21s; --petal-duration: 22s; --petal-sway: -25px; }
+.petal-9  { --petal-x: 59%; --petal-delay: -16s; --petal-duration: 19s; --petal-sway: 30px; }
+.petal-10 { --petal-x: 66%; --petal-delay: -5s;  --petal-duration: 16s; --petal-sway: -22px; }
+.petal-11 { --petal-x: 73%; --petal-delay: -11s; --petal-duration: 23s; --petal-sway: 28px; }
+.petal-12 { --petal-x: 80%; --petal-delay: -1s;  --petal-duration: 17s; --petal-sway: -31px; }
+.petal-13 { --petal-x: 87%; --petal-delay: -13s; --petal-duration: 20s; --petal-sway: 18px; }
+.petal-14 { --petal-x: 94%; --petal-delay: -6s;  --petal-duration: 15s; --petal-sway: -26px; }
+.petal-15 { --petal-x: 8%;  --petal-delay: -10s; --petal-duration: 22s; --petal-sway: -20px; }
+.petal-16 { --petal-x: 20%; --petal-delay: -15s; --petal-duration: 16s; --petal-sway: 35px; }
+.petal-17 { --petal-x: 29%; --petal-delay: -8s;  --petal-duration: 24s; --petal-sway: -28px; }
+.petal-18 { --petal-x: 41%; --petal-delay: -4s;  --petal-duration: 18s; --petal-sway: 22px; }
+.petal-19 { --petal-x: 50%; --petal-delay: -17s; --petal-duration: 14s; --petal-sway: -33px; }
+.petal-20 { --petal-x: 62%; --petal-delay: -9s;  --petal-duration: 21s; --petal-sway: 25px; }
+.petal-21 { --petal-x: 70%; --petal-delay: -19s; --petal-duration: 16s; --petal-sway: -24px; }
+.petal-22 { --petal-x: 78%; --petal-delay: -12s; --petal-duration: 23s; --petal-sway: 31px; }
+.petal-23 { --petal-x: 85%; --petal-delay: -3s;  --petal-duration: 19s; --petal-sway: -29px; }
+.petal-24 { --petal-x: 92%; --petal-delay: -14s; --petal-duration: 17s; --petal-sway: 20px; }
 
 /* ==========================================================================
    MAIN INVITATION COLUMN — NO permanent stacking context so
