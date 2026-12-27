@@ -185,7 +185,7 @@ button, input, textarea { font-family: inherit; }
   letter-spacing: 0.16em;
   color: var(--olive);
 }
-.cover-tap.font-italic { font-style: italic; font-size: clamp(0.82rem, 2.4vw, 0.92rem); font-family: var(--font-display); letter-spacing: 0.12em; color: var(--gold); }
+.cover-tap.font-italic { font-style: italic; font-size: clamp(1.2rem, 2.4vw, 0.92rem); font-family: var(--font-display); letter-spacing: 0.12em; color: var(--gold); }
 /* Opening animation: zoom + brighten + fade + diagonal gold light sweep + 3 sparkles */
 .invitation-cover.is-opening {
   pointer-events: none;
