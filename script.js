@@ -28,7 +28,7 @@ const WEDDING_CONFIG = {
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Udaipur+Marriott+Hotel+Tiger+Hills+Udaipur+Rajasthan",
   },
 
-  hospitalityPhone: "+91 00000 00000",
+  hospitalityPhone: "+91 96362 82219",
 
   // Optional Google Form endpoint for RSVP
   googleFormAction: "",

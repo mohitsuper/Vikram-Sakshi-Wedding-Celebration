@@ -314,12 +314,12 @@ button, input, textarea { font-family: inherit; }
 .hero-editorial {
   position: relative;
   width: 100%;
-  min-height: 100svh;
+  min-height: auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  padding: clamp(2rem, 4.4svh, 3.2rem) clamp(1.4rem, 7vw, 3.4rem) clamp(5.8rem, 9.5svh, 6.8rem);
+  padding: clamp(2rem, 4.4svh, 3.2rem) clamp(1.2rem, 5vw, 2.4rem) clamp(1rem, 2.5svh, 1.8rem);
   overflow: hidden;
   text-align: center;
   background: transparent;
@@ -328,7 +328,7 @@ button, input, textarea { font-family: inherit; }
 .hero-palace-lineart {
   position: absolute;
   left: 50%;
-  bottom: 4.5rem;
+  top: clamp(460px, 60%, 660px);
   transform: translateX(-50%);
   width: 118%;
   max-width: 820px;
@@ -336,7 +336,7 @@ button, input, textarea { font-family: inherit; }
   pointer-events: none;
   z-index: 0;
   mix-blend-mode: multiply;
-  opacity: 0.85;
+  opacity: 0.78;
 }
 
 .hero-editorial-inner {
@@ -470,9 +470,32 @@ button, input, textarea { font-family: inherit; }
   color: #b79657;
 }
 
-.story-section--compact {
-  padding-top: clamp(54px, 8svh, 80px);
-  padding-bottom: 1.8rem;
+/* Watercolor Udaipur Marriott illustration right under couple names (fills gap cleanly) */
+.hero-venue-watercolor {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 660px);
+  margin: clamp(0.9rem, 2.4svh, 1.5rem) auto 0;
+  padding: 0;
+}
+
+.hero-venue-watercolor img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: saturate(1.06) brightness(1.03) contrast(1.03);
+  -webkit-mask-image:
+    radial-gradient(ellipse 92% 86% at 50% 50%, #000 56%, rgba(0, 0, 0, 0.72) 74%, transparent 99%);
+  mask-image:
+    radial-gradient(ellipse 92% 86% at 50% 50%, #000 56%, rgba(0, 0, 0, 0.72) 74%, transparent 99%);
+}
+
+.story-section.story-section--compact {
+  padding-top: clamp(7rem, 4.5svh, 3.2rem);
+  padding-left: 16%;
+  padding-right: 16%;
+  padding-bottom: 1.6rem;
 }
 
 .story-lineage-block {
