@@ -183,10 +183,9 @@ button, input, textarea { font-family: inherit; }
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--olive);
 }
-
+.cover-tap.font-italic { font-style: italic; font-size: clamp(0.82rem, 2.4vw, 0.92rem); font-family: var(--font-display); letter-spacing: 0.12em; color: var(--gold); }
 /* Opening animation: zoom + brighten + fade + diagonal gold light sweep + 3 sparkles */
 .invitation-cover.is-opening {
   pointer-events: none;
@@ -274,8 +273,8 @@ button, input, textarea { font-family: inherit; }
   transform-origin: 50% 80%;
   animation: petal-drift var(--petal-duration) linear var(--petal-delay) infinite;
 }
-.petal:nth-child(2n) { background: var(--petal-lilac); width: 7px; height: 10px; }
-.petal:nth-child(3n) { background: var(--scratch-light); width: 8px; height: 11px; }
+.petal:nth-child(2n) { background: var(--petal-pink); width: 7px; height: 10px; }
+.petal:nth-child(3n) { background: var(--scratch-pink); width: 8px; height: 11px; }
 
 .petal-1  { --petal-x: 4%;  --petal-delay: -3s;  --petal-duration: 15s; --petal-sway: 32px; }
 .petal-2  { --petal-x: 11%; --petal-delay: -12s; --petal-duration: 19s; --petal-sway: -27px; }
@@ -455,7 +454,7 @@ button, input, textarea { font-family: inherit; }
 
 .hero-couple-name {
   margin: clamp(0.65rem, 2svh, 1.15rem) 0 0;
-  font-family: "Great Vibes", var(--font-script);
+  font-family: "sans", var(--font-display);
   font-weight: 400;
   font-size: clamp(3.3rem, 12.6vw, 5rem);
   line-height: 1.06;
@@ -467,11 +466,11 @@ button, input, textarea { font-family: inherit; }
 }
 
 .hero-with {
-  margin: clamp(0.25rem, 1svh, 0.5rem) 0 0;
+  margin: clamp(0.50rem, 1svh, 0.5rem) 0 0;
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 600;
-  font-size: clamp(0.88rem, 2.8vw, 1.08rem);
+  font-size: clamp(1.88rem, 2.8vw, 1.08rem);
   letter-spacing: 0.16em;
   color: #b79657;
 }
@@ -484,6 +483,7 @@ button, input, textarea { font-family: inherit; }
   font-size: clamp(0.92rem, 2.85vw, 1.12rem);
   line-height: 1.4;
   color: #b79657;
+  text-transform: lowercase;
 }
 
 /* Watercolor Udaipur Marriott illustration right under couple names (fills gap cleanly) */
@@ -508,7 +508,7 @@ button, input, textarea { font-family: inherit; }
 }
 
 .story-section.story-section--compact {
-  padding-top: clamp(7rem, 4.5svh, 3.2rem);
+  padding-top: clamp(2rem, 4.5svh, 3.2rem);
   padding-left: 16%;
   padding-right: 16%;
   padding-bottom: 1.6rem;
@@ -525,6 +525,9 @@ button, input, textarea { font-family: inherit; }
   font-size: clamp(0.92rem, 2.5vw, 1.08rem);
   letter-spacing: 0.04em;
   color: var(--olive);
+  text-transform: Uppercase;
+  margin: 4px 0;
+  display: block;
 }
 
 .swipe-cue {
@@ -815,6 +818,7 @@ button, input, textarea { font-family: inherit; }
   letter-spacing: 0.2em;
 }
 
+.poster-type.font-big{ font-size: clamp(18px, 2.6vw, 15px);  }
 .poster-date {
   margin: 18px 0 0;
   font: 400 clamp(46px, 10vw, 66px)/1 var(--font-display);
@@ -1111,8 +1115,7 @@ button, input, textarea { font-family: inherit; }
 .regards-section { padding-bottom: 85px; }
 .section-divider { color: var(--gold); margin: 22px 0; font-size: 18px; }
 .regards-families {
-  display: grid;
-  grid-template-columns: 1fr 1px 1fr;
+ 
   align-items: stretch;
   gap: 0 clamp(1.1rem, 5vw, 3rem);
   width: min(100%, 560px);
