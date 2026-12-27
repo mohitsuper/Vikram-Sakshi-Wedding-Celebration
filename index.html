@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Pinyon+Script&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500&family=Pinyon+Script&display=swap"
     rel="stylesheet"
   />
 
@@ -36,58 +36,46 @@
     </div>
 
     <!-- =========================================================
-         1. ZERO-CONTROLS OPENING VIDEO SCREEN (shreynandini.life UX)
-            - Drop assets/opening-video.webm or assets/opening-video.mp4
-            - Zero play icon / zero controls overlay (opacity: 0)
-            - 1st click plays video + fades in music
-            - 2nd click (or ended / no video) smoothly enters the invite
+         1. ENVELOPE INVITATION OPENING (matching navsaera.life)
+            - Click / tap anywhere on the cover to open
+            - Starts ambient music + gold light sweep + 3 sparkles
+            - Zoom-brighten fade transition into the main invitation
          ========================================================= -->
-    <div class="envelope-screen" id="envelope-screen" role="button" tabindex="0" aria-label="Tap to play wedding invitation opening film">
-      <!-- Real Video Layer (auto-activated when opening-video.webm/mp4 exists) -->
-      <video
-        id="opening-video"
-        class="opening-video"
-        playsinline
-        muted
-        preload="none"
-        disablepictureinpicture
-        controlslist="nodownload nofullscreen noremoteplayback"
-        aria-label="Wedding invitation opening film"
-        hidden
-      ></video>
+    <button
+      type="button"
+      class="invitation-cover"
+      id="envelope-screen"
+      aria-label="Open the wedding invitation"
+    >
+      <img
+        src="assets/cover-background.jpg"
+        alt=""
+        class="cover-background"
+        aria-hidden="true"
+      />
 
-      <!-- Seamless Cinematic Fallback (shown only when no custom video file is placed yet) -->
-      <div class="cinematic-intro" id="cinematic-intro" aria-hidden="true">
-        <img src="assets/hero-mural.jpg" alt="" class="cinematic-intro-bg" />
-        <div class="cinematic-doors" id="cinematic-doors">
-          <div class="door-panel door-left">
-            <span class="door-arch"></span>
-          </div>
-          <div class="door-panel door-right">
-            <span class="door-arch"></span>
-          </div>
-          <div class="door-crest">
-            <span class="door-shloka">॥ श्री गणेशाय नमः ॥</span>
-            <span class="door-monogram">V <em>&amp;</em> S</span>
-            <span class="door-names">VIKRAM &amp; SAKSHI</span>
-            <span class="door-city">Udaipur</span>
-          </div>
+      <div class="cover-stage">
+        <span class="cover-invited">You are invited</span>
+
+        <img
+          src="assets/envelope-vs.png"
+          alt="Sage embossed wedding envelope with a gold V S wax seal"
+          class="cover-envelope"
+        />
+
+        <div class="cover-opening-copy">
+          <span class="cover-tap">#ViSa for Life</span>
+          <span class="cover-hashtag">Vikram &amp; Sakshi</span>
+          <span class="cover-tap">TAP TO OPEN</span>
         </div>
       </div>
 
-      <!-- Subtle Breathing Prompt (matches shreynandini.life, fades out immediately on click) -->
-      <span class="envelope-prompt" id="envelope-prompt">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
-          <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
-        </svg>
-        TAP TO PLAY
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
-          <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
-        </svg>
-      </span>
-    </div>
+      <!-- Diagonal gold light sweep & three twinkling sparkles -->
+      <span class="cover-glow" aria-hidden="true"></span>
+      <span class="sparkle sparkle-1" aria-hidden="true">✦</span>
+      <span class="sparkle sparkle-2" aria-hidden="true">✧</span>
+      <span class="sparkle sparkle-3" aria-hidden="true">✦</span>
+    </button>
 
     <!-- Floating Sound Toggle (direct child of <main> so position:fixed never breaks) -->
     <button
@@ -129,47 +117,99 @@
     <div class="invitation-flow" id="invitation-flow" hidden>
       <div class="details-flow">
 
-        <!-- 2. HERO / HOME — AIRY MUGHAL MINIATURE COVER -->
-        <section class="floral-section" id="home" aria-label="Vikram and Sakshi wedding invitation">
-          <div class="hero-mural-wrap">
-            <img
-              src="assets/hero-mural.jpg"
-              alt="Rajasthani Mughal miniature wedding cover with peacock, pomegranates, dancer and shehnai maiden"
-              class="floral-artwork"
-            />
-            <div class="hero-mural-copy">
-              <!-- Ornate Botanical Monogram Crest -->
-              <div class="monogram-crest" aria-hidden="true">
-                <svg class="crest-wreath" viewBox="0 0 160 180" fill="none" stroke="currentColor" stroke-width="1.35">
-                  <path d="M80 14 C62 18 46 34 38 56 C30 78 32 108 42 132 C50 150 64 162 80 166 C96 162 110 150 118 132 C128 108 130 78 122 56 C114 34 98 18 80 14Z" stroke-opacity="0.75"/>
-                  <path d="M80 22 C66 26 52 40 46 60 C40 80 41 106 50 128 C57 144 68 154 80 158 C92 154 103 144 110 128 C119 106 120 80 114 60 C108 40 94 26 80 22Z" stroke-opacity="0.45"/>
-                  <!-- Baroque crest curls -->
-                  <path d="M80 6 C72 14 62 12 60 18 C52 16 44 26 42 36 C30 42 26 56 30 68 C22 82 22 102 30 116 C26 128 32 142 44 148 C48 158 58 164 68 162 C72 168 76 174 80 174 C84 174 88 168 92 162 C102 164 112 158 116 148 C128 142 134 128 130 116 C138 102 138 82 130 68 C134 56 130 42 118 36 C116 26 108 16 100 18 C98 12 88 14 80 6Z"/>
-                </svg>
-                <div class="monogram-letters">
-                  <span class="m-top">V</span>
-                  <span class="m-amp">&amp;</span>
-                  <span class="m-bottom">S</span>
-                </div>
-              </div>
+        <!-- 2. HERO / HOME — EDITORIAL GANESHA + CUSTOM VS MONOGRAM (navsaera.life layout) -->
+        <section class="hero-editorial" id="home" aria-label="Vikram and Sakshi wedding invitation">
+          <img
+            src="assets/palace-lineart.jpg"
+            alt=""
+            class="hero-palace-lineart"
+            aria-hidden="true"
+          />
 
-              <h1 class="hero-tracked-names">
-                <span class="name-line">VIKRAM</span>
-                <span class="name-and">and</span>
-                <span class="name-line">SAKSHI</span>
-              </h1>
+          <div class="hero-editorial-inner">
+            <img
+              src="assets/ganesha.png"
+              alt="Lord Ganesha"
+              class="hero-ganesha"
+            />
+
+            <p class="hero-shloka" lang="sa">
+              वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः !<br />
+              निर्विघ्नं कुरुमेदेव सर्व कार्येषु सर्वदा !!
+            </p>
+
+            <!-- Custom Intertwined Champagne-Gold VS Monogram (for Vikram & Sakshi) -->
+            <div class="hero-monogram-vs" role="img" aria-label="V S wedding monogram for Vikram and Sakshi">
+              <svg viewBox="0 0 240 184" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <!-- True transparent weave cutout where S sweeps across V -->
+                  <mask id="vs-v-mask">
+                    <rect width="240" height="184" fill="#fff" />
+                    <text
+                      x="135"
+                      y="156"
+                      text-anchor="middle"
+                      font-family="'Bodoni Moda', 'Didot', 'Cormorant Garamond', Georgia, serif"
+                      font-size="148"
+                      font-weight="400"
+                      fill="#000"
+                      stroke="#000"
+                      stroke-width="6"
+                      stroke-linejoin="round"
+                    >S</text>
+                  </mask>
+                </defs>
+                <!-- V (muted champagne gold, woven gracefully behind S) -->
+                <text
+                  x="94"
+                  y="138"
+                  text-anchor="middle"
+                  font-family="'Bodoni Moda', 'Didot', 'Cormorant Garamond', Georgia, serif"
+                  font-size="142"
+                  font-weight="400"
+                  fill="#c2a77b"
+                  mask="url(#vs-v-mask)"
+                >V</text>
+                <!-- S (muted champagne gold, sweeping forward) -->
+                <text
+                  x="135"
+                  y="156"
+                  text-anchor="middle"
+                  font-family="'Bodoni Moda', 'Didot', 'Cormorant Garamond', Georgia, serif"
+                  font-size="148"
+                  font-weight="400"
+                  fill="#c2a77b"
+                >S</text>
+              </svg>
             </div>
+
+            <p class="hero-blessing-script">Blessing us from heaven above</p>
+            <p class="hero-blessing-names">
+              Lt. Smt. Tara Devi Bhutoria &amp; Lt. Shri Jhumarmal Bhutoria<br />
+              Lt. Smt. Paras Kanwar &middot; Lt. Shri Bimal Kumar Nahata
+            </p>
+
+            <span class="hero-hairline" aria-hidden="true"></span>
+
+            <p class="hero-parents">SMT. SUCHITRA &amp; SHRI SUDARSHAN BHUTORIA</p>
+            <p class="hero-invite-line">cordially invite you to celebrate the wedding of their beloved son</p>
+
+            <h1 class="hero-couple-name">Vikram</h1>
+            <p class="hero-with">WITH</p>
+            <h2 class="hero-couple-name hero-couple-name--bride">Sakshi</h2>
+            <p class="hero-daughter">(Daughter of Smt. Mukta &amp; Shri Sagar Dudheriya)</p>
           </div>
+        
 
           <div class="swipe-cue" id="swipe-cue" aria-hidden="true">
             <span>Swipe to continue</span>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/>
             </svg>
           </div>
         </section>
 
-        <!-- 3. BORDERLESS INVITATION COPY + 4. SCRATCH TO REVEAL DATE -->
+        <!-- 3. FAMILY LINEAGE + 4. SCRATCH TO REVEAL DATE -->
         <div class="invitation-details-frame">
           <img
             src="assets/inner-sprigs.jpg"
@@ -178,40 +218,17 @@
             aria-hidden="true"
           />
 
-          <section class="story-section" aria-label="Wedding celebration family details">
-            <!-- Minimal Antique-Gold Ganesh Symbol -->
-            <svg class="ganesh-symbol" viewBox="0 0 64 72" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M32 6 C29 10 26 14 32 18 C38 14 35 10 32 6Z"/>
-              <path d="M22 22 C26 18 38 18 42 22"/>
-              <path d="M18 30 C13 30 11 38 16 42 C19 44 22 41 23 38"/>
-              <path d="M46 30 C51 30 53 38 48 42 C45 44 42 41 41 38"/>
-              <path d="M24 28 C24 38 30 42 32 48 C34 55 28 60 22 57"/>
-              <path d="M40 28 C40 34 38 38 34 41"/>
-              <path d="M20 62 C26 66 38 66 44 62"/>
-              <circle cx="29" cy="30" r="1.2" fill="currentColor" stroke="none"/>
-              <circle cx="35" cy="30" r="1.2" fill="currentColor" stroke="none"/>
-            </svg>
+          <section class="story-section story-section--compact" aria-label="Family details">
+            <p class="story-kicker">WITH THE LOVE &amp; BLESSINGS OF</p>
 
-            <p class="story-script">You are cordially invited</p>
-            <p class="story-kicker">TO THE WEDDING CELEBRATION OF</p>
-
-            <p class="story-blessings">
-              WITH THE BLESSINGS OF<br />
-              LT. SMT. TARA DEVI BHUTORIA &amp; LT. SHRI JHUMARMAL BHUTORIA
+            <p class="story-parentage story-lineage-block">
+              <span class="lineage-label">Paternal Grandparents</span><br />
+              SMT. MANJU &amp; SHRI NIRMAL KUMAR BHUTORIA
             </p>
 
-            <h2 class="story-name">Vikram</h2>
-            <p class="story-parentage">
-              GS/O SMT. MANJU &amp; SHRI NIRMAL KUMAR BHUTORIA<br />
-              S/O SMT. SUCHITRA &amp; SHRI SUDARSHAN BHUTORIA
-            </p>
-
-            <span class="story-amp" aria-hidden="true">&amp;</span>
-
-            <h2 class="story-name">Sakshi</h2>
-            <p class="story-parentage">
-              GD/O LT. SMT. PARAS KANWAR &amp; SHRI BHANWAR LAL JI DUDHERIYA<br />
-              D/O SMT. MUKTA &amp; SHRI SAGAR DUDHERIYA
+            <p class="story-parentage story-lineage-block">
+              <span class="lineage-label">Samdhi Paksh</span><br />
+              GD/O LT. SMT. PARAS KANWAR &amp; SHRI BHANWAR LAL JI DUDHERIYA
             </p>
 
             <p class="story-nanihal">

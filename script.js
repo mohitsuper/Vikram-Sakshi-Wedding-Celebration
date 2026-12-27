@@ -42,7 +42,7 @@ const WEDDING_CONFIG = {
   openingVideos: ["assets/opening-video.webm", "assets/opening-video.mp4"],
 
   // Drop custom wedding music at assets/music.mp3
-  musicFilePath: "assets/music.mp3",
+  musicFilePath: "assets/kesariya-flute-cover.mp3",
 
   // Wardrobe lookbook Polaroids (all 5 events)
   wardrobe: [
@@ -105,7 +105,7 @@ const WEDDING_CONFIG = {
 document.addEventListener("DOMContentLoaded", () => {
   applyConfig();
   renderWardrobePolaroids();
-  initOpeningVideo();
+  initEnvelopeCover();
   initSoundToggle();
   initScratchCard();
   initWardrobeCabinet();
@@ -252,142 +252,51 @@ function initSoundToggle() {
 }
 
 /* ==========================================================================
-   1. ZERO-CONTROLS OPENING VIDEO (exact shreynandini.life behavior)
-      - 1st click anywhere: hides prompt, starts video + music fade-in
-      - 2nd click while playing (or ended): skips smoothly to the invite
-      - Seamless palace-door fallback if no opening-video.webm/mp4 exists yet
+   1. ENVELOPE INVITATION OPENING (exact navsaera.life behavior)
+      - Click / tap anywhere on the cover:
+        1) Starts ambient wedding music fade-in
+        2) Triggers gold light sweep, 3 sparkles, and zoom-brighten fade
+        3) After 850ms, reveals the main invitation with an upward fade
    ========================================================================== */
-function initOpeningVideo() {
-  const screen = document.getElementById("envelope-screen");
-  const video = document.getElementById("opening-video");
-  const fallback = document.getElementById("cinematic-intro");
-  const doors = document.getElementById("cinematic-doors");
-  const prompt = document.getElementById("envelope-prompt");
+function initEnvelopeCover() {
+  const cover = document.getElementById("envelope-screen");
   const flow = document.getElementById("invitation-flow");
   const nav = document.getElementById("section-nav");
   const petals = document.getElementById("petal-shower");
   const soundBtn = document.getElementById("sound-toggle");
 
-  if (!screen || !flow) return;
+  if (!cover || !flow) return;
 
-  let started = false;
-  let finished = false;
-  let usingRealVideo = false;
-  let fallbackTimer = null;
+  let opening = false;
 
-  // Probe optional opening video cleanly (works on both http:// and file://)
-  const candidates = Array.isArray(WEDDING_CONFIG.openingVideos)
-    ? WEDDING_CONFIG.openingVideos
-    : [];
-
-  function tryLoadCandidate(index) {
-    if (!video || index >= candidates.length || finished || started) return;
-    const url = candidates[index];
-    const probe = document.createElement("video");
-    probe.preload = "metadata";
-    probe.muted = true;
-    const cleanup = () => {
-      probe.onloadedmetadata = null;
-      probe.onerror = null;
-    };
-    probe.onloadedmetadata = () => {
-      cleanup();
-      if (started || finished) return;
-      video.src = url;
-      video.hidden = false;
-      video.load();
-      if (fallback) fallback.hidden = true;
-      usingRealVideo = true;
-    };
-    probe.onerror = () => {
-      cleanup();
-      tryLoadCandidate(index + 1);
-    };
-    probe.src = url;
-  }
-
-  tryLoadCandidate(0);
-
-  // Reveal main site, fixed bottom navbar, and petals
-  const enterSite = () => {
-    if (finished) return;
-    finished = true;
-    if (fallbackTimer) {
-      window.clearTimeout(fallbackTimer);
-      fallbackTimer = null;
-    }
-    if (video) video.pause();
+  const revealInvitation = () => {
+    cover.hidden = true;
     flow.classList.add("is-entering");
     flow.hidden = false;
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        flow.classList.remove("is-entering");
-      });
-    });
     if (nav) nav.hidden = false;
     if (petals) petals.hidden = false;
     if (soundBtn) soundBtn.hidden = false;
-    screen.classList.add("envelope-finishing");
 
     initScrollReveal();
     initScrollSpy();
     initSwipeCue();
     window.dispatchEvent(new Event("resize"));
 
+    // Clear transform animation class once complete so position:fixed and blend modes stay exact
     window.setTimeout(() => {
-      screen.hidden = true;
-    }, 760);
+      flow.classList.remove("is-entering");
+    }, 1050);
   };
 
-  if (video) {
-    video.addEventListener("ended", enterSite);
-    video.addEventListener("error", () => {
-      if (started && !finished) {
-        usingRealVideo = false;
-        video.hidden = true;
-        if (fallback) fallback.hidden = false;
-        if (doors) doors.classList.add("is-parting");
-        fallbackTimer = window.setTimeout(enterSite, 1650);
-      }
-    });
-  }
+  cover.addEventListener("click", () => {
+    if (opening) return;
+    opening = true;
 
-  const runDoorReveal = () => {
-    if (video) video.hidden = true;
-    if (fallback) fallback.hidden = false;
-    if (doors) doors.classList.add("is-parting");
-    fallbackTimer = window.setTimeout(enterSite, 1500);
-  };
+    startAmbientAudio();
+    cover.classList.add("is-opening");
 
-  const handleTap = () => {
-    if (finished) return;
-    if (!started) {
-      started = true;
-      if (prompt) prompt.style.opacity = "0";
-      if (soundBtn) soundBtn.hidden = false;
-      startAmbientAudio();
-
-      if (usingRealVideo && video) {
-        video.currentTime = 0;
-        const playPromise = video.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(runDoorReveal);
-        }
-      } else {
-        runDoorReveal();
-      }
-    } else {
-      // 2nd click while playing skips directly to the invitation (matches shreynandini.life)
-      enterSite();
-    }
-  };
-
-  screen.addEventListener("click", handleTap);
-  screen.addEventListener("keydown", (ev) => {
-    if (ev.key === "Enter" || ev.key === " ") {
-      ev.preventDefault();
-      handleTap();
-    }
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(revealInvitation, prefersReduced ? 150 : 850);
   });
 }
 
