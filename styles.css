@@ -706,7 +706,7 @@ button, input, textarea { font-family: inherit; }
   font: 400 clamp(50px, 8vw, 78px)/1.12 var(--font-script);
   margin: 10px 0 0;
 }
-
+.section-kicker.m-t{margin-top: 0.8rem; margin-bottom: 0.4rem; font-size:16px;}
 .section-kicker, .section-subtitle {
   margin: 0;
   font: 500 10px/1.5 var(--font-ceremonial);
@@ -720,7 +720,7 @@ button, input, textarea { font-family: inherit; }
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 300px;
+  /* min-height: 300px; */
 }
 
 .editorial-section::before {
@@ -858,10 +858,40 @@ button, input, textarea { font-family: inherit; }
 .poster-overlay--pool .poster-time { margin-top: 12px; color: #1b525a; }
 .poster-overlay--pool .poster-venue { color: #6e5938; font-size: clamp(11px, 2.3vw, 13.5px); }
 
-.poster-overlay--baraat { color: #5b4827; padding-top: 59%; }
-.poster-overlay--baraat .poster-script { color: #6b4a20; font-size: clamp(29px, 6.2vw, 40px); }
-.poster-overlay--baraat .poster-date { margin-top: 10px; font-size: clamp(40px, 8.8vw, 54px); }
-.poster-overlay--baraat .poster-time { margin-top: 12px; }
+.poster-overlay--baraat {
+  color: #f9ecd0;
+  padding-top: 47%;
+  padding-left: 12%;
+  padding-right: 12%;
+}
+.poster-overlay--baraat .poster-script {
+  color: #fff6e3;
+  font-size: clamp(32px, 7.2vw, 44px);
+  text-shadow: 0 2px 16px rgba(18, 12, 42, 0.78), 0 0 22px rgba(242, 207, 132, 0.35);
+}
+.poster-overlay--baraat .poster-type {
+  color: #f2cf84;
+  text-shadow: 0 2px 10px rgba(18, 12, 42, 0.75);
+}
+.poster-overlay--baraat .poster-date {
+  margin-top: 10px;
+  color: #fff6e3;
+  font-size: clamp(42px, 9.2vw, 56px);
+  text-shadow: 0 2px 14px rgba(18, 12, 42, 0.75);
+}
+.poster-overlay--baraat .poster-month {
+  color: #edd8a8;
+  text-shadow: 0 1px 10px rgba(18, 12, 42, 0.75);
+}
+.poster-overlay--baraat .poster-time {
+  margin-top: 12px;
+  color: #fff6e3;
+  text-shadow: 0 2px 12px rgba(18, 12, 42, 0.8);
+}
+.poster-overlay--baraat .poster-venue {
+  color: #f2d99d;
+  text-shadow: 0 2px 12px rgba(18, 12, 42, 0.82);
+}
 
 /* ==========================================================================
    6. INTERACTIVE WARDROBE GUIDE — CABINET -> TALL 9:16 LOOKBOOK POLAROIDS
