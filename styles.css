@@ -1127,7 +1127,7 @@ button, input, textarea { font-family: inherit; }
 .regards-divider { width: 1px; background: linear-gradient(to bottom, transparent, rgba(181, 141, 70, 0.55) 18%, rgba(181, 141, 70, 0.55) 82%, transparent); }
 .regards-family { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .regards-family p { margin: 7px 0 0; color: var(--gold); font: italic 500 14px/1.55 var(--font-display); }
-.regards-family .regards-family-name { margin: 0 0 12px; padding: 0 6px 9px; border-bottom: 1px solid rgba(181, 141, 70, 0.3); font: 600 11px/1.5 var(--font-ceremonial); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+.regards-family .regards-family-name { padding: 0 6px 9px; border-bottom: 1px solid rgba(181, 141, 70, 0.3); font: 600 16px/1.5 var(--font-ceremonial); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
 .regards-family .regards-sub { margin-top: 14px; font: 500 9px/1.4 var(--font-ceremonial); font-style: normal; letter-spacing: 0.16em; text-transform: uppercase; color: var(--olive); }
 .regards-ornament { color: var(--olive); opacity: 0.35; margin-top: 24px; font-size: 20px; }
 
