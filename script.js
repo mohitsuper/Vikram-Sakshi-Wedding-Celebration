@@ -596,21 +596,27 @@ function initFlyToVenue() {
   const planes = document.getElementById("flying-planes");
   if (!btn || !planes) return;
 
-  btn.addEventListener("click", () => {
-    if (btn.disabled) return;
-    btn.disabled = true;
-    planes.hidden = false;
+  if (btn.tagName === "A" && WEDDING_CONFIG.venue.mapsUrl) {
+    btn.href = WEDDING_CONFIG.venue.mapsUrl;
+  }
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.setTimeout(() => {
-      if (WEDDING_CONFIG.venue.mapsUrl) {
-        window.open(WEDDING_CONFIG.venue.mapsUrl, "_blank", "noopener,noreferrer");
-      }
-      window.setTimeout(() => {
-        planes.hidden = true;
-        btn.disabled = false;
-      }, 600);
-    }, prefersReduced ? 100 : 1250);
+  let resetTimer = null;
+
+  btn.addEventListener("click", (ev) => {
+    // Let native <a> open directly inside the user tap gesture so iOS Safari
+    // and WhatsApp in-app browser never block it as a delayed popup.
+    planes.hidden = false;
+    btn.classList.add("is-flying");
+    if (resetTimer) window.clearTimeout(resetTimer);
+    resetTimer = window.setTimeout(() => {
+      planes.hidden = true;
+      btn.classList.remove("is-flying");
+    }, 1600);
+
+    if (btn.tagName !== "A" && WEDDING_CONFIG.venue.mapsUrl) {
+      ev.preventDefault();
+      window.location.href = WEDDING_CONFIG.venue.mapsUrl;
+    }
   });
 }
 
