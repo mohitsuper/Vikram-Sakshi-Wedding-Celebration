@@ -363,11 +363,21 @@ button, input, textarea { font-family: inherit; }
   text-align: center;
 }
 
+.hero-invocation {
+  margin: 0.2rem auto 0.85rem;
+  font-family: "Noto Serif Devanagari", Georgia, serif;
+  font-size: clamp(0.76rem, 2.5vw, 0.92rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  color: #9e7e43;
+}
+
 .hero-ganesha {
   width: clamp(92px, 25vw, 128px);
   height: auto;
   display: block;
-  margin: 0 auto 0.65rem;
+  margin: 0 auto 0.75rem;
   filter: drop-shadow(0 6px 14px rgba(105, 84, 48, 0.1));
 }
 
