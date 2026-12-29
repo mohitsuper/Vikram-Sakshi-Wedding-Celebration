@@ -481,7 +481,7 @@ button, input, textarea { font-family: inherit; }
   font-size: clamp(0.92rem, 2.85vw, 1.12rem);
   line-height: 1.4;
   color: #b79657;
-  text-transform: lowercase;
+  text-transform: capitalize;
 }
 
 /* Watercolor Udaipur Marriott illustration right under couple names (fills gap cleanly) */

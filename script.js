@@ -47,17 +47,17 @@ const WEDDING_CONFIG = {
   // Wardrobe lookbook Polaroids (all 5 events)
   wardrobe: [
     {
-      image: "assets/wardrobe-welcome.jpg",
+      image: "assets/WhatsApp Image 2026-12-28 at 23.37.44.jpeg",
       hasBuiltInFrame: true,
       date: "9th · 1:00 PM",
       event: "Welcome Lunch & Mayra",
-      dressCode: "Daylight Pastels",
+      dressCode: "Festive Mayra",
       women: "Women – Light Indowesterns, Kaftans, Smart Co-ords",
       men: "Men – Pastel Kurtas & Nehru Jackets",
       swatches: ["#f2d0d4", "#d8b46d", "#fdfaf3", "#a8c5bc"],
     },
     {
-      image: "assets/wardrobe-sangeet.jpg",
+      image: "assets/WhatsApp Image 2026-12-28 at 23.33.24.jpeg",
       hasBuiltInFrame: true,
       date: "9th · 8:00 PM",
       event: "Sangeet Soirée",
@@ -67,8 +67,8 @@ const WEDDING_CONFIG = {
       swatches: ["#1c1e1f", "#5e2430", "#c99d4d", "#d4cbc0"],
     },
     {
-      image: "assets/event-pool-carnival.jpg",
-      hasBuiltInFrame: false,
+      image: "assets/WhatsApp Image 2026-12-28 at 23.34.16.jpeg",
+      hasBuiltInFrame: true,
       date: "10th · 11:30 AM",
       event: "Carnival by the Pool",
       dressCode: "Bright Resort Chic",
@@ -87,8 +87,8 @@ const WEDDING_CONFIG = {
     //   swatches: ["#8c3140", "#4b6043", "#c99d4d", "#f3d9ca"],
     // },
     {
-      image: "assets/event-reception.jpg",
-      hasBuiltInFrame: false,
+      image: "assets/WhatsApp Image 2026-12-28 at 23.34.43.jpeg",
+      hasBuiltInFrame: true,
       date: "10th · 9:00 PM",
       event: "The Grand Reception",
       dressCode: "Regal Evening",
@@ -560,11 +560,7 @@ function renderWardrobePolaroids() {
         <div class="polaroid-photo-wrap">
           <img class="polaroid-photo" src="${item.image}" alt="${item.dressCode} wardrobe inspiration for ${item.event}" />
           <div class="polaroid-frame-text ${item.hasBuiltInFrame ? "" : "polaroid-frame-text--card"}">
-            <h3 class="polaroid-look-title">${item.dressCode}</h3>
-            <p class="polaroid-look-lines">${item.women}<br />${item.men}</p>
-            <div class="polaroid-dots" aria-hidden="true">
-              ${item.swatches.map((hex) => `<span style="background:${hex}"></span>`).join("")}
-            </div>
+
           </div>
         </div>
         <div class="polaroid-detail"><span>DATE</span><span>${item.date}</span></div>
